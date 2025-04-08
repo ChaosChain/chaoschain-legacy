@@ -12,7 +12,7 @@ chaoschain-state.workspace = true
 chaoschain-crypto.workspace = true
 
 # Async runtime
-tokio = { version = "1.36", features = ["full"] }
+tokio = { version = "1.43", features = ["full"] }
 
 # AI/LLM integration
 async-openai = "0.18.3"
