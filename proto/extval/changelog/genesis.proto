@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package extval.changelog;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "extval/changelog/params.proto";
+import "extval/changelog/proposal.proto";
+import "extval/changelog/changelog.proto";
+import "extval/changelog/agent.proto";
+import "extval/changelog/used_signature.proto";
+import "extval/changelog/proposal_expire.proto";
+import "extval/changelog/chaos_storage_slot.proto";
+import "extval/changelog/chaos_tx.proto";
+
+option go_package = "github.com/chaoschain/chaos-exec/x/changelog/types";
+
+// GenesisState defines the changelog module's genesis state.
+message GenesisState {
+  
+  // params defines all the parameters of the module.
+           Params           params               = 1 [(gogoproto.nullable) = false, (amino.dont_omitempty) = true];
+  repeated Proposal         proposalList         = 2 [(gogoproto.nullable) = false] ;
+           uint64           proposalCount        = 3;
+           Changelog        changelog            = 4;
+  repeated Agent            agentList            = 5 [(gogoproto.nullable) = false] ;
+  repeated UsedSignature    usedSignatureList    = 6 [(gogoproto.nullable) = false] ;
+  repeated ProposalExpire   proposalExpireList   = 7 [(gogoproto.nullable) = false] ;
+  repeated ChaosStorageSlot chaosStorageSlotList = 8 [(gogoproto.nullable) = false] ;
+  repeated ChaosTx          chaosTxList          = 9 [(gogoproto.nullable) = false] ;
+}
+

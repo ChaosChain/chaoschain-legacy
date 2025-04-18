@@ -1,0 +1,149 @@
+syntax = "proto3";
+package extval.changelog;
+
+import "extval/changelog/chaos_tx.proto";
+import "extval/changelog/proposal.proto";
+import "extval/changelog/changelog.proto";
+
+option go_package = "github.com/chaoschain/chaos-exec/x/changelog/types";
+
+service AgentService {
+  // Agent info RPCs
+  // ------------------------
+  rpc GetPubkey(GetPubkeyRequest) returns (GetPubkeyResponse);
+
+  // Auth RPCs
+  // Generates signed auth_token for auth-blocked RPCs
+  // ------------------------
+  rpc RegisterValidator(RegisterValidatorRequest) returns (RegisterValidatorResponse);
+  rpc UnregisterValidator(UnregisterValidatorRequest) returns (UnregisterValidatorResponse);
+
+  // Auth-blocked RPCs
+  // Metadata: extval_auth -> [auth_token]
+  // ------------------------
+  rpc PollProposal(PollProposalRequest) returns (PollProposalResponse);
+  rpc PollVote(PollVoteRequest) returns (PollVoteResponse);
+  rpc ReactProposal(ReactProposalRequest) returns (ReactProposalResponse);
+  rpc ReactUpdateChangelog(ReactUpdateChangelogRequest) returns (ReactUpdateChangelogResponse);
+  rpc ReactVote(ReactVoteRequest) returns (ReactVoteResponse);
+  rpc ReceiveSignedProposal(ReceiveSignedProposalRequest) returns (ReceiveSignedProposalResponse);
+  rpc ReceiveSignedVote(ReceiveSignedVoteRequest) returns (ReceiveSignedVoteResponse);
+  rpc ExecuteChaosTx(ExecuteChaosTxRequest) returns (ExecuteChaosTxResponse);
+  rpc SetupStorageReadStream(stream StorageReadResponse) returns (stream StorageReadRequest);
+}
+
+// Agent info RPCs
+// ------------------------
+
+message GetPubkeyRequest {
+}
+
+message GetPubkeyResponse {
+  string pubkey = 1;
+}
+
+// Auth RPCs
+// ------------------------
+
+// TODO(extval): define timeout
+message RegisterValidatorRequest {
+  string chain_id = 1;
+  string validator = 2;
+  string signature = 3;
+  uint64 salt = 4;
+}
+
+message RegisterValidatorResponse {
+  string auth_token = 1;
+}
+
+message UnregisterValidatorRequest {
+  string auth_token = 1;
+}
+
+message UnregisterValidatorResponse {
+}
+
+// Auth-blocked RPCs
+// ------------------------
+
+message PollProposalRequest {
+}
+
+message PollProposalResponse {
+  string content = 1;
+  uint64 expiration = 2;
+}
+
+message PollVoteRequest {
+}
+
+message PollVoteResponse {
+  repeated uint64 proposal_ids = 1;
+  repeated VoteStatus vote_statuses = 2;
+  repeated string reasons = 3;
+}
+
+message ReactProposalRequest {
+  Proposal proposal = 1;
+}
+
+message ReactProposalResponse {
+}
+
+message ReactUpdateChangelogRequest {
+  Changelog changelog = 1;
+}
+
+message ReactUpdateChangelogResponse {
+}
+
+message ReactVoteRequest {
+  uint64 proposal_id = 1;
+  Vote vote = 2;
+}
+
+message ReactVoteResponse {
+}
+
+message ReceiveSignedProposalRequest {
+  string content = 1;
+  uint64 expiration = 2;
+  bytes signature = 3;
+  uint64 salt = 4;
+}
+
+message ReceiveSignedProposalResponse {
+}
+
+message ReceiveSignedVoteRequest {
+  uint64 proposal_id = 1;
+  VoteStatus vote_status = 2;
+  string reason = 3;
+  bytes signature = 4;
+  uint64 salt = 5;
+}
+
+message ReceiveSignedVoteResponse {
+}
+
+message ExecuteChaosTxRequest {
+  uint64 block_height = 1;
+  string tx_content = 2;
+  string tx_creator = 3;
+}
+
+message ExecuteChaosTxResponse {
+  repeated ChaosTxDiffEntry diff = 1;
+}
+
+message StorageReadResponse {
+  uint64 id = 1;
+  string key = 2;
+  string value = 3;
+}
+
+message StorageReadRequest {
+  uint64 id = 1;
+  string key = 2;
+}

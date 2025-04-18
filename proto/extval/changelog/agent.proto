@@ -1,0 +1,12 @@
+syntax = "proto3";
+package extval.changelog;
+
+import "cosmos_proto/cosmos.proto";
+
+option go_package = "github.com/chaoschain/chaos-exec/x/changelog/types";
+
+message Agent {
+  string validator = 1 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
+  string endpoint = 2;
+  string creator = 3;
+}

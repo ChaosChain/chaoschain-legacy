@@ -1,0 +1,12 @@
+syntax = "proto3";
+package extval.changelog;
+
+option go_package = "github.com/chaoschain/chaos-exec/x/changelog/types";
+
+message Changelog {
+  string content = 1; 
+  int32 iterations = 2; 
+  uint64 block = 3; 
+  repeated uint64 proposal_ids = 4; 
+  string creator = 5;
+}

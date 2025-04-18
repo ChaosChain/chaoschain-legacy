@@ -1,0 +1,15 @@
+syntax = "proto3";
+package extval.extval;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "github.com/chaoschain/chaos-exec/x/extval/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "extval/x/extval/Params";
+  option (gogoproto.equal) = true;
+
+  
+}

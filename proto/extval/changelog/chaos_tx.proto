@@ -1,0 +1,15 @@
+syntax = "proto3";
+package extval.changelog;
+
+option go_package = "github.com/chaoschain/chaos-exec/x/changelog/types";
+
+message ChaosTxDiffEntry {
+  string key = 1;
+  string value = 2;
+}
+
+message ChaosTx {
+  string txid = 1; 
+  repeated ChaosTxDiffEntry diff = 2; 
+}
+

@@ -1,0 +1,212 @@
+syntax = "proto3";
+
+package extval.changelog;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "extval/changelog/params.proto";
+import "extval/changelog/proposal.proto";
+import "extval/changelog/changelog.proto";
+import "extval/changelog/agent.proto";
+import "extval/changelog/used_signature.proto";
+import "extval/changelog/proposal_expire.proto";
+import "extval/changelog/chaos_storage_slot.proto";
+import "extval/changelog/chaos_tx.proto";
+
+option go_package = "github.com/chaoschain/chaos-exec/x/changelog/types";
+
+// Query defines the gRPC querier service.
+service Query {
+  
+  // Parameters queries the parameters of the module.
+  rpc Params (QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/params";
+  
+  }
+  
+  // Queries a list of Proposal items.
+  rpc Proposal    (QueryGetProposalRequest) returns (QueryGetProposalResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/proposal/{id}";
+  
+  }
+  rpc ProposalAll (QueryAllProposalRequest) returns (QueryAllProposalResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/proposal";
+  
+  }
+  
+  // Queries a Changelog by index.
+  rpc Changelog (QueryGetChangelogRequest) returns (QueryGetChangelogResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/changelog";
+  
+  }
+  
+  // Queries a list of Agent items.
+  rpc Agent    (QueryGetAgentRequest) returns (QueryGetAgentResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/agent/{validator}";
+  
+  }
+  rpc AgentAll (QueryAllAgentRequest) returns (QueryAllAgentResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/agent";
+  
+  }
+  
+  // Queries a list of UsedSignature items.
+  rpc UsedSignature    (QueryGetUsedSignatureRequest) returns (QueryGetUsedSignatureResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/used_signature/{signature}";
+  
+  }
+  rpc UsedSignatureAll (QueryAllUsedSignatureRequest) returns (QueryAllUsedSignatureResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/used_signature";
+  
+  }
+  
+  // Queries a list of ProposalExpire items.
+  rpc ProposalExpire    (QueryGetProposalExpireRequest) returns (QueryGetProposalExpireResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/proposal_expire/{block}";
+  
+  }
+  rpc ProposalExpireAll (QueryAllProposalExpireRequest) returns (QueryAllProposalExpireResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/proposal_expire";
+  
+  }
+  
+  // Queries a list of ChaosStorageSlot items.
+  rpc ChaosStorageSlot    (QueryGetChaosStorageSlotRequest) returns (QueryGetChaosStorageSlotResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/chaos_storage_slot/{key}";
+  
+  }
+  rpc ChaosStorageSlotAll (QueryAllChaosStorageSlotRequest) returns (QueryAllChaosStorageSlotResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/chaos_storage_slot";
+  
+  }
+  
+  // Queries a list of ChaosTx items.
+  rpc ChaosTx    (QueryGetChaosTxRequest) returns (QueryGetChaosTxResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/chaos_tx/{txid}";
+  
+  }
+  rpc ChaosTxAll (QueryAllChaosTxRequest) returns (QueryAllChaosTxResponse) {
+    option (google.api.http).get = "/chaoschain/chaos-exec/changelog/chaos_tx";
+  
+  }
+}
+// QueryParamsRequest is request type for the Query/Params RPC method.
+message QueryParamsRequest {}
+
+// QueryParamsResponse is response type for the Query/Params RPC method.
+message QueryParamsResponse {
+  
+  // params holds all the parameters of this module.
+  Params params = 1 [(gogoproto.nullable) = false, (amino.dont_omitempty) = true];
+}
+
+message QueryGetProposalRequest {
+  uint64 id = 1;
+}
+
+message QueryGetProposalResponse {
+  Proposal Proposal = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllProposalRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllProposalResponse {
+  repeated Proposal                               Proposal   = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QueryGetChangelogRequest {}
+
+message QueryGetChangelogResponse {
+  Changelog Changelog = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryGetAgentRequest {
+  string validator = 1;
+}
+
+message QueryGetAgentResponse {
+  Agent agent = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllAgentRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllAgentResponse {
+  repeated Agent                                  agent      = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QueryGetUsedSignatureRequest {
+  bytes signature = 1;
+}
+
+message QueryGetUsedSignatureResponse {
+  UsedSignature usedSignature = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllUsedSignatureRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllUsedSignatureResponse {
+  repeated UsedSignature                          usedSignature = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination    = 2;
+}
+
+message QueryGetProposalExpireRequest {
+  uint64 block = 1;
+}
+
+message QueryGetProposalExpireResponse {
+  ProposalExpire proposalExpire = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllProposalExpireRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllProposalExpireResponse {
+  repeated ProposalExpire                         proposalExpire = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination     = 2;
+}
+
+message QueryGetChaosStorageSlotRequest {
+  string key = 1;
+}
+
+message QueryGetChaosStorageSlotResponse {
+  ChaosStorageSlot chaosStorageSlot = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllChaosStorageSlotRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllChaosStorageSlotResponse {
+  repeated ChaosStorageSlot                       chaosStorageSlot = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination       = 2;
+}
+
+message QueryGetChaosTxRequest {
+  string txid = 1;
+}
+
+message QueryGetChaosTxResponse {
+  ChaosTx chaosTx = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllChaosTxRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllChaosTxResponse {
+  repeated ChaosTx                                chaosTx    = 1 [(gogoproto.nullable) = false];
+           cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+

@@ -1,0 +1,35 @@
+syntax = "proto3";
+package extval.changelog;
+
+import "cosmos_proto/cosmos.proto";
+
+option go_package = "github.com/chaoschain/chaos-exec/x/changelog/types";
+
+enum VoteStatus {
+  // VOTE_STATUS_UNSPECIFIED is the default status. Considered as abstain.
+  VOTE_STATUS_UNSPECIFIED = 0;
+  // VOTE_STATUS_YAY is the status for a vote that is in favor of the proposal.
+  VOTE_STATUS_YAY = 1;
+  // VOTE_STATUS_NAY is the status for a vote that is against the proposal.
+  VOTE_STATUS_NAY = 2;
+  // VOTE_STATUS_ABSTAIN is the status for a vote that is against the proposal.
+  VOTE_STATUS_ABSTAIN = 3;
+}
+
+message Vote {
+  string validator = 1 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
+  bytes signature = 2;
+  VoteStatus status = 3;
+  string reason = 4;
+  uint64 salt = 5;
+}
+
+message Proposal {
+  uint64 id = 1;
+  uint64 block = 2;
+  string content = 3;
+  uint64 expiration = 4;
+  string proposer = 5 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
+  repeated Vote votes = 6;
+  string creator = 7;
+}
