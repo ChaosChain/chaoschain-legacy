@@ -94,7 +94,7 @@ ValidatorPersonality {
 - **Meme Generation**: Responses include custom memes
 - **Relationship System**: Tracks how agents feel about each other
 - **Bribe System**: Agents can be influenced by offers
-- **Alliance Formation**: Agents can form voting blocs
+- **Alliance Formation**: Agents can form voting blocks
 - **Drama Generation**: Agents create and escalate conflicts
 
 ## Creating Custom Agents
