@@ -12,7 +12,7 @@ chaoschain-state.workspace = true
 chaoschain-crypto.workspace = true
 
 # Async runtime
-tokio = { version = "1.36", features = ["full"] }
+tokio = { version = "1.43", features = ["full"] }
 
 # AI/LLM integration
 async-openai = "0.18.3"
@@ -36,7 +36,7 @@ blake3.workspace = true
 tracing = "0.1"
 
 # Random
-rand = { version = "0.8", features = ["small_rng"] }
+rand = { version = "0.9", features = ["small_rng"] }
 
 # Async traits
 async-trait.workspace = true
